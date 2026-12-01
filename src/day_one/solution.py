@@ -16,8 +16,8 @@ def part_one(input: str) -> int:
     counts = Counter(ids)
 
     pq = []
-    for k, v in counts.items():
-        heapq.heappush_max(pq, (v, k))
+    for id, count in counts.items():
+        heapq.heappush_max(pq, (count, id))
 
     acc = 1
     for _ in range(3):
@@ -32,8 +32,8 @@ def part_two(input: str) -> int:
     counts = Counter(ids)
 
     pq = []
-    for k, v in counts.items():
-        heapq.heappush(pq, (v, k))
+    for id, count in counts.items():
+        heapq.heappush(pq, (count, id))
 
     acc = 1
     for _ in range(3):
