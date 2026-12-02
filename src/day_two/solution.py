@@ -1,17 +1,11 @@
 from src.common.linked_list import LinkedListNode
 
-"""Hardcoded robot path (r -> o -> y -> g -> b -> v)"""
-ROBOT_PATH = LinkedListNode("r")
-ROBOT_PATH.next = LinkedListNode(
-    "o",
-    next=LinkedListNode(
-        "y",
-        next=LinkedListNode(
-            "g",
-            LinkedListNode("b", next=LinkedListNode("v", next=ROBOT_PATH)),
-        ),
-    ),
-)
+"""
+Hardcoded robot path (r -> o -> y -> g -> b -> v -> back to head (r))
+
+Note: this is cyclic and will loop forever!
+"""
+ROBOT_PATH = LinkedListNode.from_list(["r", "o", "y", "g", "b", "v"], ouroboros=True)
 
 
 def get_input() -> str:
