@@ -2,7 +2,8 @@ from itertools import combinations
 
 from src.common.inputs import get_input
 
-type Square = list[tuple[int, int]]
+type Coordinate = tuple[int, int]
+type Square = list[Coordinate]
 type Grid = list[list[str]]
 
 
@@ -30,6 +31,12 @@ def is_square(grid: Grid, n: int, m: int, x: int, y: int, dist: int) -> bool:
     return True
 
 
+def compute_opposite_side(
+    a: Coordinate, b: Coordinate
+) -> tuple[Coordinate, Coordinate]:
+    return ((0, 0), (0, 0))
+
+
 def part_one(input: str) -> int:
     grid = parse_grid(input)
     n = len(grid)
@@ -48,6 +55,7 @@ def part_one(input: str) -> int:
 
 
 def part_two(input: str) -> int:
+    """WIP: This one is kicking my ass. I might come back to it."""
     grid = parse_grid(input)
     n = len(grid)
     m = len(grid[0])
@@ -60,7 +68,7 @@ def part_two(input: str) -> int:
                 trees.add((x, y))
 
     for a, b in combinations(trees, 2):
-        print(a, b)
+        opposite_side = compute_opposite_side(a, b)
 
     return -1
 
