@@ -1,3 +1,4 @@
+from src.common.inputs import get_input
 from src.common.linked_list import LinkedListNode
 
 """
@@ -6,11 +7,6 @@ Hardcoded robot path (r -> o -> y -> g -> b -> v -> back to head (r))
 Note: this is cyclic and will loop forever!
 """
 ROBOT_PATH = LinkedListNode.from_list(["r", "o", "y", "g", "b", "v"], ouroboros=True)
-
-
-def get_input() -> str:
-    with open("src/day_two/input.txt", "r", encoding="utf-8") as f:
-        return f.read()
 
 
 def calculate_path_distance(program: str) -> int:
@@ -86,7 +82,7 @@ def part_two(input: str) -> int:
 
 
 if __name__ == "__main__":
-    input = get_input()
+    input = get_input("src/day_two/input.txt")
 
     print(part_one(input))
     print(part_two(input))

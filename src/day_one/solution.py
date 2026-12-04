@@ -1,10 +1,7 @@
 import heapq
 from collections import Counter
 
-
-def get_input() -> str:
-    with open("src/day_one/input.txt", "r", encoding="utf-8") as f:
-        return f.read()
+from src.common.inputs import get_input
 
 
 def parse_ids(input: str) -> list[int]:
@@ -44,7 +41,7 @@ def part_two(input: str) -> int:
 
 
 if __name__ == "__main__":
-    input = get_input()
+    input = get_input("src/day_one/input.txt")
 
     print(part_one(input))
     print(part_two(input))
