@@ -65,11 +65,11 @@ def part_two(input: str) -> int:
         while queue:
             current = queue.popleft()
             neighbors = [press(current, button) for button in instructions]
-            visited.add(current)
 
             for neighbor in neighbors:
                 if neighbor not in visited and neighbor <= 9999:
                     queue.append(neighbor)
+                    visited.add(neighbor)
 
     bfs(0)
 
