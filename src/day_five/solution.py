@@ -1,3 +1,4 @@
+from collections import deque
 from itertools import product
 
 from src.common.inputs import get_input
@@ -9,30 +10,32 @@ def parse_instructions(line: str) -> list[Instruction]:
 
 
 def evaluate_instruction(i: list[Instruction]) -> int:
-    current = "0"
+    current = 0
     for operation in i:
-        if operation.type == InstructionType.APPEND and current == "0":
-            current = f"{operation.operands[0]}"
-        elif operation.type == InstructionType.APPEND:
-            current = f"{current}{operation.operands[0]}"
-        elif operation.type == InstructionType.MULTIPLY:
-            current = str(int(current) * int(operation.operands[0]))  # type: ignore
-        elif operation.type == InstructionType.DIVIDE:
-            current = str(int(current) // int(operation.operands[0]))  # type: ignore
-        elif operation.type == InstructionType.REPLACE_ALL:
-            current = current.replace(
-                str(operation.operands[0]), str(operation.operands[1])
-            )
-        elif operation.type == InstructionType.BACKSPACE and current == "0":
-            current = "0"
-        elif operation.type == InstructionType.BACKSPACE:
-            current_len = len(current)
-            if current_len == 1:
-                current = current[0]
-            else:
-                current = current[:-1]
-        elif operation.type == InstructionType.OCTAL:
-            current = f"{int(current):o}"
+        current = press(current, operation)
+    return current
+
+
+def press(v: int, i: Instruction) -> int:
+    current = str(v)
+    if i.type == InstructionType.APPEND and v == 0:
+        current = f"{i.operands[0]}"
+    elif i.type == InstructionType.APPEND:
+        current = f"{current}{i.operands[0]}"
+    elif i.type == InstructionType.MULTIPLY:
+        current = str(int(current) * int(i.operands[0]))  # type: ignore
+    elif i.type == InstructionType.DIVIDE:
+        current = str(int(current) // int(i.operands[0]))  # type: ignore
+    elif i.type == InstructionType.REPLACE_ALL:
+        current = current.replace(str(i.operands[0]), str(i.operands[1]))
+    elif i.type == InstructionType.BACKSPACE:
+        current_len = len(current)
+        if current_len == 1:
+            current = 0
+        else:
+            current = current[:-1]
+    elif i.type == InstructionType.OCTAL:
+        current = f"{int(current):o}"
     return int(current)
 
 
@@ -52,11 +55,29 @@ def part_one(input: str) -> int:
 
 
 def part_two(input: str) -> int:
-    return -1
+    instructions = parse_instructions(input)
+
+    visited = set()
+
+    def bfs(n: int):
+        queue = deque([n])
+
+        while queue:
+            current = queue.popleft()
+            neighbors = [press(current, button) for button in instructions]
+            visited.add(current)
+
+            for neighbor in neighbors:
+                if neighbor not in visited and neighbor <= 9999:
+                    queue.append(neighbor)
+
+    bfs(0)
+
+    return sum(visited)
 
 
 if __name__ == "__main__":
-    input = get_input("./src/day_five/example.txt")
+    input = get_input("./src/day_five/input.txt")
 
     print(part_one(input))
     print(part_two(input))
